@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#10233f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ghar Docs">
@@ -11,6 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ghar Documents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#f3f5fb;--card:#fff;--tx:#1b2333;--mu:#6b7385;--pr:#4f46e5;--pr2:#eef0ff;--bd:#e4e7ee;--rd:#e5484d;--am:#b7791f;--am2:#fff4d6;--sh:0 2px 10px #1b23330d;--sh2:0 10px 28px #4f46e522}
 [data-theme=dark]{--bg:#0d1119;--card:#171d2a;--tx:#e8ecf4;--mu:#97a0b3;--pr:#8b95ff;--pr2:#242b47;--bd:#262e40;--am:#f6c453;--am2:#3a2f12;--sh:0 2px 10px #0006;--sh2:0 10px 28px #0008}
@@ -87,15 +88,87 @@ main{max-width:1050px;margin:0 auto;padding:16px 16px 100px}
 #drv{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin-bottom:14px;box-shadow:var(--sh);font-size:14px}
 #drv .r{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}#drv small{color:var(--mu)}
 #drv .pbar{margin-top:8px}#drv .pbar i.warn{background:linear-gradient(90deg,#f59e0b,#e5484d)}
+
+/* ===== modern look ===== */
+:root{--bg:#f4f6f8;--card:#fff;--tx:#10233f;--mu:#5d6b80;--pr:#0f766e;--pr2:#e2f3f0;--bd:#dde3ea;--ink:#10233f;--gold:#f2a900;--sh:0 1px 2px #10233f0f;--sh2:0 12px 28px #10233f1f}
+[data-theme=dark]{--bg:#0b1220;--card:#131d30;--tx:#e8eef7;--mu:#96a4ba;--pr:#3cc7b7;--pr2:#14343a;--bd:#24324a;--ink:#0f1a2d;--sh:none;--sh2:0 12px 28px #0007}
+body{font-family:Mukta,system-ui,sans-serif;font-size:16px;line-height:1.5}
+input,select{border-radius:10px;min-height:46px}
+button{border-radius:10px;min-height:40px}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:not(.g):not(.d):not(.chip):not(.star):not(.lk):not(.nb){background:var(--pr);color:#fff}
+[data-theme=dark] button:not(.g):not(.d):not(.chip):not(.star):not(.lk):not(.nb),[data-theme=dark] .chip.on{color:#06201d}
+button.lk{background:none;color:var(--pr);padding:4px;min-height:0;font-size:14px}
+/* login */
+.center{background:var(--ink)}
+.box{border-radius:6px 20px 20px 20px;box-shadow:0 24px 60px #0006;position:relative;margin-top:22px}
+.box:before{content:"";position:absolute;left:0;top:-22px;width:45%;height:22px;background:var(--gold);border-radius:12px 12px 0 0}
+.box .ic{font-size:36px}.box h1{font-size:30px;line-height:1.2}
+.pw{position:relative}.pw input{padding-right:48px}.pw button{position:absolute;right:4px;top:3px;background:none!important;padding:6px 10px;color:var(--tx)!important}
+/* navigation */
+header{background:var(--ink);box-shadow:none;padding:12px 16px}
+header .logo{width:40px;height:40px;border-radius:10px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px}
+header h2{font-size:19px;min-width:0}header h2 small{display:block;line-height:1.2}
+nav{display:flex;gap:4px;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:12}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;color:var(--mu);font-size:12px;padding:4px 2px;min-height:50px;position:relative}
+.nb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb.on{background:var(--pr2);color:var(--pr)}
+.nb em{position:absolute;top:2px;left:calc(50% + 6px);background:var(--gold);color:#10233f;font-style:normal;font-size:11px;font-weight:700;border-radius:10px;padding:0 6px}
+main{padding:20px 16px 130px}
+#selbar,#toast,#prog{bottom:84px}
+@media(min-width:900px){
+ #app{padding-left:220px}
+ header{position:fixed;left:0;top:0;bottom:0;width:220px;flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:20px 14px;gap:10px}
+ header .logo{align-self:flex-start}header h2{flex:none}
+ nav{position:static;flex-direction:column;background:none;border:0;padding:0;margin-top:14px;flex:1}
+ .nb{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;color:#b9c6da;padding:8px 12px;min-height:44px}
+ .nb.on{background:#ffffff17;color:#fff}.nb em{position:static;margin-left:auto}
+ .nb.out{margin-top:auto}
+ main{padding:28px 28px 100px}#selbar,#toast,#prog{bottom:20px}
+}
+/* summary strip */
+#stats,.stats{display:flex;flex-wrap:wrap;gap:0;background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.st{flex:1 1 130px;display:flex;flex-direction:row;align-items:center;gap:10px;padding:14px 16px;border:0;border-radius:0;box-shadow:none;background:none}
+.st span{font-size:22px}.st div{display:flex;flex-direction:column;min-width:0}.st b{font-size:22px;line-height:1.1}.st small{color:var(--mu);font-size:13px}
+#drv,#rem,.panel{border-radius:14px}
+.pbar i,#topbar i{background:var(--pr)}
+/* search, filters */
+#q{border-radius:12px;min-height:52px}
+.chip{border-radius:20px;box-shadow:none}.chip.on{background:var(--pr);border-color:var(--pr)}
+.bar h3{font-size:22px}
+/* folders look like folders */
+.grid{gap:14px}
+.card{border-radius:14px}
+.card.fold{margin-top:14px;border-top-left-radius:0;border-color:var(--gold);background:linear-gradient(#f2a9001f,#f2a9001f),var(--card);min-height:120px;justify-content:flex-end}
+.card.fold:before{content:"";position:absolute;left:-1px;top:-13px;width:46%;height:13px;background:var(--gold);border-radius:10px 10px 0 0}
+.card.fold .t{display:none}.card.fold b{font-size:17px}
+.card .t{width:100%;height:84px;border-radius:10px;font-size:36px}
+.star{top:20px;left:22px;min-height:0}.ck{top:22px;right:22px}
+.card .a button{min-height:36px}
+/* dashboard */
+.panel{background:var(--card);border:1px solid var(--bd);padding:16px;margin-bottom:16px}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.ph h3{margin:0;flex:1;font-size:18px}
+.ur{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd);flex-wrap:wrap}
+.av{width:42px;height:42px;border-radius:12px;background:var(--pr2);color:var(--pr);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
+.ui{flex:1;min-width:150px}.ui small{color:var(--mu);display:block}
+.ub{display:flex;gap:6px;flex-wrap:wrap}.ub button{font-size:13px;padding:6px 12px;min-height:36px}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--pr2);color:var(--pr);margin-left:6px}
+.tag.off{background:#fde2e3;color:#b4232a}
+.panel.alert{border:2px solid var(--gold)}
+/* dialogs */
+.mb{border-radius:18px}
+#dlg{z-index:40}#dlg .mb{max-width:380px;padding:20px;gap:14px}#dlg p{margin:0;white-space:pre-line}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:12px}.card .a{flex-wrap:wrap}.card .a button{flex:1 0 28%}.ub{width:100%}.ub button{flex:1}.st{flex-basis:45%}.mb{align-self:flex-end}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div id="login" class="center"><div class="box">
-  <div class="ic">🏠📁</div><h1>Ghar Documents</h1><p>Apna username aur password daalo</p>
-  <div><label>Username</label><input id="lu" autocapitalize="none" autocomplete="username"></div>
-  <div><label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+  <div class="ic">🏠📁</div><h1>Ghar Documents</h1><p>Apna email aur password daalo</p>
+  <div><label>Email</label><input id="lu" type="email" autocapitalize="none" autocomplete="username" placeholder="naam@gmail.com"></div>
+  <div><label>Password</label><div class="pw"><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" aria-label="Password dikhao" onclick="eye('lp')">👁</button></div></div>
+  <div style="text-align:right"><button type="button" class="lk" onclick="forgotPw()">Password bhool gaye?</button></div>
   <div class="err" id="le"></div>
   <button onclick="doLogin()">Login</button>
   <button id="setupLink" class="g hide" onclick="show('setup')">👑 Koi user nahi hai? Pehla Admin banao</button>
@@ -105,7 +178,7 @@ main{max-width:1050px;margin:0 auto;padding:16px 16px 100px}
 <div id="setup" class="center hide"><div class="box">
   <div class="ic">🛡️</div><h1>Admin Setup</h1><p>Ye sirf ek baar hota hai. Ye account sabka manager hoga.</p>
   <div><label>Aapka naam</label><input id="sn"></div>
-  <div><label>Username</label><input id="su" autocapitalize="none"></div>
+  <div><label>Email</label><input id="su" type="email" autocapitalize="none" placeholder="naam@gmail.com"></div>
   <div><label>Password (kam se kam 6 akshar)</label><input id="sp" type="password"></div>
   <div class="err" id="se"></div>
   <button onclick="doSetup()">Admin banao</button>
@@ -114,14 +187,19 @@ main{max-width:1050px;margin:0 auto;padding:16px 16px 100px}
 
 <!-- APP -->
 <div id="app" class="hide">
-  <header><span style="font-size:26px">📁</span><h2>Ghar Documents <small id="who"></small></h2>
-    <button class="g hide" id="inst" onclick="installApp()">📲 Install</button>
-    <button class="g" id="thb" onclick="setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')">🌙</button>
-    <button class="g" id="adm" onclick="adminPanel()">⚙ Admin</button>
-    <button class="g" onclick="chPw()">🔑</button>
-    <button class="g" onclick="auth.signOut()">Logout</button></header>
+  <header><span class="logo">📁</span><h2>Ghar Documents <small id="who"></small></h2>
+    <nav>
+      <button class="nb" id="hm" onclick="goPage('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></button>
+      <button class="nb" id="adm" onclick="goPage('dash')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Dashboard</span><em class="hide" id="rc"></em></button>
+      <button class="nb hide" id="inst" onclick="installApp()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Install</span></button>
+      <button class="nb" id="thb" onclick="setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg><span>Theme</span></button>
+      <button class="nb" onclick="chPw()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 018 0v4"/></svg><span>Password</span></button>
+      <button class="nb out" onclick="auth.signOut()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Logout</span></button>
+    </nav></header>
   <div id="topbar" class="hide"><i id="tbi"></i></div>
   <main>
+    <div id="dash" class="hide"></div>
+    <div id="home">
     <div id="stats"></div>
     <div id="drv"></div>
     <div id="rem" class="hide"></div>
@@ -131,11 +209,13 @@ main{max-width:1050px;margin:0 auto;padding:16px 16px 100px}
       <select id="sort" onchange="render()"><option value="new">🕒 Naye pehle</option><option value="name">🔤 Naam (A-Z)</option><option value="exp">⏰ Expiry</option></select>
       <span id="acts" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
     <div class="grid" id="grid"></div>
+    </div>
   </main>
   <div id="selbar" class="hide"><span id="selc"></span><button class="g" onclick="selAll()">Sab</button><button onclick="shareSel()">📲</button><button class="g" onclick="bulkDl()">⬇</button><button class="d" onclick="bulkDel()">🗑</button><button class="g" onclick="clearSel()">✕</button></div>
 </div>
 
 <div id="modal" class="modal hide" onclick="if(event.target===this)closeM()"><div class="mb" id="mb"></div></div>
+<div id="dlg" class="modal hide"><div class="mb" role="dialog" aria-modal="true"><p id="dm"></p><input id="di" aria-labelledby="dm"><div class="row2"><button class="g" id="dn">Cancel</button><button id="dy">OK</button></div></div></div>
 <div id="toast" class="hide"></div>
 <div id="prog" class="hide"><div class="r"><span id="pt"></span><span id="pp"></span></div><div class="pbar"><i id="pb"></i></div><small id="ps"></small></div>
 
@@ -161,6 +241,10 @@ const $=id=>document.getElementById(id);
 const okU=u=>/^[a-z0-9._-]{3,30}$/.test(u.trim().toLowerCase());
 const UERR='Username me sirf English akshar, number, . _ - use karo (kam se kam 3, space ya @ nahi)';
 const em=u=>u.trim().toLowerCase()+'@ghar-docs.app';
+const okE=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());
+const loginId=v=>v.includes('@')?v.trim().toLowerCase():em(v); // purane username wale bhi chalte hain
+const EERR='Sahi email daalo (jaise: naam@gmail.com)';
+const uid2=u=>u.email||'@'+u.username;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const size=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.ceil(b/1024)+' KB';
 const icon=m=>m.startsWith('image/')?'🖼️':m==='application/pdf'?'📕':'📄';
@@ -175,6 +259,7 @@ const TPL=[
 ];
 let me=null,members=[],folders=[],docs=[],users=[],cm=null,cf=null,view=null,unsubs=[],started=false,slotF={};
 const sel=new Set(),ld={m:0,f:0,d:0};
+let page='home',reqs=[],reqSub=false,reqErr='';
 let drv=null,drvTried=false;
 const gb=b=>b>=1073741824?(b/1073741824).toFixed(2)+' GB':size(b);
 async function loadDrive(){try{const r=await api('storage');drv={used:+r.used,limit:+r.limit}}catch(e){drv={err:e.message}}drvRender()}
@@ -189,15 +274,31 @@ function drvRender(){
 function prog(title,pct,sub){$('prog').classList.remove('hide');$('pt').textContent=title;$('ps').textContent=sub||'';const b=$('pb');if(pct==null){b.classList.add('ind');b.style.width='';$('pp').textContent=''}else{b.classList.remove('ind');b.style.width=Math.min(100,pct)+'%';$('pp').textContent=Math.round(pct)+'%'}}
 function progEnd(){$('prog').classList.add('hide')}
 
+// ---- popups ----
+let dlgDone=null;
+function dialog(msg,val){
+  if(dlgDone)dlgDone(false);
+  return new Promise(res=>{
+    const input=val!==undefined,i=$('di');
+    $('dm').textContent=msg;i.classList.toggle('hide',!input);i.value=input?val:'';
+    $('dlg').classList.remove('hide');(input?i:$('dy')).focus();
+    dlgDone=ok=>{dlgDone=null;$('dlg').classList.add('hide');res(ok?(input?i.value:true):(input?null:false))};
+    $('dy').onclick=()=>dlgDone(true);$('dn').onclick=()=>dlgDone(false);
+    i.onkeydown=e=>{if(e.key==='Enter')dlgDone(true)};
+  });
+}
+const ask=(msg,val='')=>dialog(msg,val),sure=msg=>dialog(msg);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(dlgDone)dlgDone(false);else closeM()}});
+
 // ---- theme ----
-function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('th',t)}catch(e){}$('thb').textContent=t==='dark'?'☀️':'🌙'}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('th',t)}catch(e){}}
 (function(){let t=null;try{t=localStorage.getItem('th')}catch(e){}setTheme(t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))})();
 
 function show(id){['login','setup','app'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
 function toast(m,ms=2800){const t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(t._t);if(ms)t._t=setTimeout(()=>t.classList.add('hide'),ms)}
 function modal(h){$('mb').innerHTML=h;$('modal').classList.remove('hide')}
 function closeM(){$('modal').classList.add('hide');$('mb').innerHTML=''}
-const fail=e=>/invalid|wrong|not-found|credential/i.test(e.code+e.message)?'Username ya password galat hai':e.message;
+const fail=e=>/invalid|wrong|not-found|credential/i.test(e.code+e.message)?'Email ya password galat hai':e.message;
 
 // ---- first-time check ----
 function checkSetup(){
@@ -210,28 +311,28 @@ checkSetup();
 // ---- login / setup ----
 async function doLogin(){
   $('le').textContent='';
-  if(!okU($('lu').value)){$('le').textContent=UERR;return}
-  try{await auth.signInWithEmailAndPassword(em($('lu').value),$('lp').value)}catch(e){$('le').textContent=fail(e)}
+  const v=$('lu').value;if(v.includes('@')?!okE(v):!okU(v)){$('le').textContent=EERR;return}
+  try{await auth.signInWithEmailAndPassword(loginId(v),$('lp').value)}catch(e){$('le').textContent=fail(e)}
 }
 async function doSetup(){
   const n=$('sn').value.trim(),u=$('su').value.trim(),p=$('sp').value;
-  if(!okU(u)){$('se').textContent=UERR;return}
+  if(!okE(u)){$('se').textContent=EERR;return}
   if(!n||p.length<6){$('se').textContent='Sab bharo, password 6+ akshar ka ho';return}
   $('se').textContent='';let c;
   try{
-    c=await auth.createUserWithEmailAndPassword(em(u),p);
-    await db.collection('users').doc(c.user.uid).set({name:n,username:u.toLowerCase(),role:'admin',active:true});
+    c=await auth.createUserWithEmailAndPassword(loginId(u),p);
+    await db.collection('users').doc(c.user.uid).set({name:n,username:u.toLowerCase(),email:u.toLowerCase(),role:'admin',active:true});
     await db.collection('config').doc('setup').set({done:true,at:Date.now()});
   }catch(e){
     if(c&&c.user){try{await c.user.delete()}catch(x){}}
     $('se').textContent=e.code==='auth/email-already-in-use'
-      ?'Ye username pehle se bana hua hai. Login screen par isi username/password se login karo, admin banane ka option wahin aa jayega'
+      ?'Ye email pehle se bana hua hai. Login screen par isi email/password se login karo, admin banane ka option wahin aa jayega'
       :e.message+(/permission/i.test(e.message)?' (Firestore rules publish kiye?)':'');
   }
 }
 
 auth.onAuthStateChanged(u=>{
-  unsubs.forEach(f=>f());unsubs=[];started=false;drv=null;drvTried=false;me=null;sel.clear();clearTimeout(window._np);
+  unsubs.forEach(f=>f());unsubs=[];started=false;drv=null;drvTried=false;me=null;sel.clear();if(dlgDone)dlgDone(false);page='home';reqs=[];reqSub=false;reqErr='';users=[];closeM();clearTimeout(window._np);
   if(!u){show('login');checkSetup();return}
   unsubs.push(db.collection('users').doc(u.uid).onSnapshot(s=>{
     if(!s.exists){
@@ -242,7 +343,8 @@ auth.onAuthStateChanged(u=>{
     clearTimeout(window._np);
     me={id:s.id,...s.data()};me.name=me.name||me.username||(u.email||'').split('@')[0]||'User';
     if(me.active!==true){$('le').textContent='Is login ka access band hai ya profile me active=true nahi hai';me=null;auth.signOut();return}
-    if(!started){started=true;startApp()}
+    if(!started){started=true;startApp();
+      if(u.email&&!u.email.endsWith('@ghar-docs.app')&&me.email!==u.email)Promise.resolve(db.collection('users').doc(u.uid).update({email:u.email})).catch(()=>{})}
     render();
   },e=>{$('le').textContent='Firestore se profile nahi padh paaye: '+e.message+' (Firestore rules publish kiye?)';auth.signOut()}));
 });
@@ -251,8 +353,8 @@ async function noProfile(u){
   if(me)return;
   let first=false;
   try{first=!(await db.collection('config').doc('setup').get()).exists}catch(e){}
-  if(first&&confirm('Abhi koi admin set up nahi hua hai, aur is login ka profile bhi nahi hai.\n\nIs login ko ADMIN bana dein?')){
-    const n=prompt('Admin ka naam:','Admin');
+  if(first&&await sure('Abhi koi admin set up nahi hua hai, aur is login ka profile bhi nahi hai.\n\nIs login ko ADMIN bana dein?')){
+    const n=await ask('Admin ka naam:','Admin');
     if(n&&n.trim()){
       try{
         await db.collection('users').doc(u.uid).set({name:n.trim(),username:(u.email||'').split('@')[0],role:'admin',active:true});
@@ -271,7 +373,7 @@ function startApp(){
   unsubs.push(_snap(db.collection('members').orderBy('name'),s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));ld.m=1;if(!members.find(m=>m.id===cm)){cm=members[0]?.id||null;cf=null}render()}));
   unsubs.push(_snap(db.collection('folders').orderBy('createdAt'),s=>{folders=s.docs.map(d=>({id:d.id,...d.data()}));ld.f=1;render()}));
   unsubs.push(_snap(db.collection('docs').orderBy('createdAt','desc'),s=>{docs=s.docs.map(d=>({id:d.id,...d.data()}));ld.d=1;render()}));
-  unsubs.push(_snap(db.collection('users'),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));}));
+  unsubs.push(_snap(db.collection('users'),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
 }
 
 // ---- helpers for cards ----
@@ -303,7 +405,7 @@ function reminders(){
 }
 function stats(){
   const ex=docs.filter(d=>d.expiry&&dayDiff(d.expiry)<=30).length,tot=docs.reduce((a,d)=>a+(d.size||0),0);
-  $('stats').innerHTML=[['📄',docs.length,'Documents'],['👨‍👩‍👧',members.length,'Members'],['⏰',ex,'Expiry alert'],['💾',size(tot),'Storage']].map(([i,n,l])=>`<div class="st"><span>${i}</span><b>${n}</b><small>${l}</small></div>`).join('');
+  $('stats').innerHTML=[['📄',docs.length,'Documents'],['👨‍👩‍👧',members.length,'Members'],['⏰',ex,'Expiry alert'],['💾',size(tot),'Storage']].map(([i,n,l])=>`<div class="st"><span>${i}</span><div><b>${n}</b><small>${l}</small></div></div>`).join('');
 }
 function jump(m,f){cm=m;cf=f;view=null;$('q').value='';render();window.scrollTo(0,0)}
 function setView(v){view=view===v?null:v;$('q').value='';render()}
@@ -312,12 +414,17 @@ async function fav(id){const d=docs.find(x=>x.id===id);await db.collection('docs
 // ---- render ----
 function render(){
   if(!me||$('app').classList.contains('hide'))return;
-  $('who').textContent='· '+me.name+(me.role==='admin'?' (Admin)':'');
+  $('who').textContent=me.name+(me.role==='admin'?' (Admin)':'');
   $('adm').classList.toggle('hide',me.role!=='admin');
   const pct=(ld.m+ld.f+ld.d)/3*100;
   $('topbar').classList.toggle('hide',pct>=100);$('tbi').style.width=Math.max(pct,8)+'%';
   if(pct<100){$('stats').innerHTML='';$('rem').classList.add('hide');$('chips').innerHTML='';$('ttl').textContent='⏳ Data load ho raha hai... '+Math.round(pct)+'%';$('acts').innerHTML='';$('grid').innerHTML='<div class="card sk"></div>'.repeat(8);return}
   if(!drvTried){drvTried=true;loadDrive()}
+  if(me.role!=='admin')page='home';else watchReqs();
+  $('home').classList.toggle('hide',page!=='home');$('dash').classList.toggle('hide',page!=='dash');
+  $('hm').classList.toggle('on',page==='home');$('adm').classList.toggle('on',page==='dash');
+  $('rc').textContent=reqs.length;$('rc').classList.toggle('hide',!reqs.length);
+  if(page==='dash'){$('selbar').classList.add('hide');dashboard();return}
   reminders();stats();drvRender();selBar();
   $('chips').innerHTML=`<button class="chip ${view==='fav'?'on':''}" onclick="setView('fav')">⭐ Favorites</button><button class="chip ${view==='exp'?'on':''}" onclick="setView('exp')">⏰ Expiry</button>`
     +members.map(m=>`<button class="chip ${!view&&m.id===cm?'on':''}" onclick="cm='${m.id}';cf=null;view=null;$('q').value='';render()">👤 ${esc(m.name)}</button>`).join('')
@@ -357,32 +464,32 @@ function render(){
 
 // ---- members / folders ----
 async function addMember(){
-  const n=prompt('Member ka naam (jaise: Hardik):');if(!n||!n.trim())return;
+  const n=await ask('Member ka naam (jaise: Hardik):');if(!n||!n.trim())return;
   const r=await db.collection('members').add({name:n.trim(),createdAt:Date.now()});cm=r.id;cf=null;view=null;
 }
 async function addFolder(){
-  const n=prompt('Folder ka naam (jaise: Marksheet, Insurance):');if(!n||!n.trim())return;
+  const n=await ask('Folder ka naam (jaise: Marksheet, Insurance):');if(!n||!n.trim())return;
   const r=await db.collection('folders').add({memberId:cm,name:n.trim(),createdAt:Date.now()});cf=r.id;render();
 }
 // Note: rename sirf app me naam badalta hai; purani files Drive me purane folder me hi rehti hain (app me sab sahi dikhta hai)
 async function renFolder(){
-  const f=folders.find(x=>x.id===cf),n=prompt('Folder ka naya naam:',f.name);if(!n||!n.trim()||n.trim()===f.name)return;
+  const f=folders.find(x=>x.id===cf),n=await ask('Folder ka naya naam:',f.name);if(!n||!n.trim()||n.trim()===f.name)return;
   try{await db.collection('folders').doc(cf).update({name:n.trim()});toast('Folder ka naam badal gaya ✅')}catch(e){toast(e.message)}
 }
-async function renMember(){
-  const m=members.find(x=>x.id===cm),n=prompt('Member ka naya naam:',m.name);if(!n||!n.trim()||n.trim()===m.name)return;
-  try{await db.collection('members').doc(cm).update({name:n.trim()});toast('Member ka naam badal gaya ✅')}catch(e){toast(e.message)}
+async function renMember(id=cm){
+  const m=members.find(x=>x.id===id),n=await ask('Member ka naya naam:',m.name);if(!n||!n.trim()||n.trim()===m.name)return;
+  try{await db.collection('members').doc(id).update({name:n.trim()});toast('Member ka naam badal gaya ✅')}catch(e){toast(e.message)}
 }
 async function removeFiles(list){let i=0;for(const d of list){if(list.length>1)prog('🗑 Delete ho raha hai',i/list.length*100,(i+1)+'/'+list.length+' files');i++;try{await api('delete',{id:d.driveId})}catch(e){}await db.collection('docs').doc(d.id).delete()}progEnd();loadDrive()}
 async function delFolder(){
-  const f=folders.find(x=>x.id===cf);if(!confirm(`"${f.name}" folder aur uski sabhi files delete karni hain?`))return;
+  const f=folders.find(x=>x.id===cf);if(!await sure(`"${f.name}" folder aur uski sabhi files delete karni hain?`))return;
   await removeFiles(docs.filter(d=>d.folderId===cf));try{await api('trashFolder',{memberName:members.find(x=>x.id===cm).name,folderName:f.name})}catch(e){}await db.collection('folders').doc(cf).delete();cf=null;
 }
-async function delMember(){
-  const m=members.find(x=>x.id===cm);if(!confirm(`"${m.name}" ke sabhi folders aur documents delete karne hain?`))return;
-  await removeFiles(docs.filter(d=>d.memberId===cm));
-  for(const f of folders.filter(x=>x.memberId===cm))await db.collection('folders').doc(f.id).delete();
-  try{await api('trashFolder',{memberName:m.name})}catch(e){}await db.collection('members').doc(cm).delete();
+async function delMember(id=cm){
+  const m=members.find(x=>x.id===id);if(!await sure(`"${m.name}" ke sabhi folders aur documents delete karne hain?`))return;
+  await removeFiles(docs.filter(d=>d.memberId===id));
+  for(const f of folders.filter(x=>x.memberId===id))await db.collection('folders').doc(f.id).delete();
+  try{await api('trashFolder',{memberName:m.name})}catch(e){}await db.collection('members').doc(id).delete();
 }
 
 // ---- Drive backend ----
@@ -432,7 +539,7 @@ async function upList(files,cam){
   try{
     for(let i=0;i<n;i++){
       const f=files[i];let nm=f.name;
-      if(cam){const b=prompt('Is photo ka naam likho:','Photo');nm=(b&&b.trim()?b.trim():'Photo')+ext(f)}
+      if(cam){const b=await ask('Is photo ka naam likho:','Photo');nm=(b&&b.trim()?b.trim():'Photo')+ext(f)}
       const lab='⬆ '+nm+(n>1?` (${i+1}/${n})`:'');
       prog(lab,i/n*100,'Taiyaar ho raha hai...');
       await put(f,nm,cm,cf,undefined,undefined,x=>prog(lab,(i+x)/n*100,x<.9?'Upload ho raha hai...':'Drive me save ho raha hai...'));
@@ -446,7 +553,7 @@ function upFile(cam){
   i.onchange=()=>{if(i.files.length)upList([...i.files],cam)};
   i.click();
 }
-const mn=document.querySelector('main'),canDrop=()=>cf&&!view&&!$('q').value.trim();
+const mn=document.querySelector('main'),canDrop=()=>page==='home'&&cf&&!view&&!$('q').value.trim();
 ['dragover','dragenter'].forEach(ev=>mn.addEventListener(ev,e=>{if(canDrop()){e.preventDefault();$('grid').classList.add('drop')}}));
 mn.addEventListener('dragleave',e=>{if(e.target===mn||e.target===$('grid'))$('grid').classList.remove('drop')});
 mn.addEventListener('drop',e=>{$('grid').classList.remove('drop');if(canDrop()&&e.dataTransfer.files.length){e.preventDefault();upList([...e.dataTransfer.files],false)}});
@@ -486,7 +593,7 @@ async function saveTpl(k){
 // ---- rename / edit / move / delete ----
 async function renameDoc(id){
   const d=docs.find(x=>x.id===id),e=(d.name.match(/\.[a-z0-9]+$/i)||[''])[0],b=d.name.slice(0,d.name.length-e.length);
-  const n=prompt('Document ka naya naam:',b);if(!n||!n.trim()||n.trim()===b)return;
+  const n=await ask('Document ka naya naam:',b);if(!n||!n.trim()||n.trim()===b)return;
   const nn=/\.[a-z0-9]{2,5}$/i.test(n.trim())?n.trim():n.trim()+e;
   try{toast('Naam badal raha hai...',0);await api('rename',{id:d.driveId,name:nn});await db.collection('docs').doc(id).update({name:nn});toast('Naam badal gaya ✅')}
   catch(x){toast(x.message)}
@@ -521,7 +628,7 @@ async function saveEdit(id){
   }catch(e){$('ee').textContent=e.message;toast(e.message)}
 }
 async function delDoc(id){
-  const d=docs.find(x=>x.id===id);if(!confirm(`"${d.name}" delete karni hai? Drive se bhi hat jayegi.`))return;
+  const d=docs.find(x=>x.id===id);if(!await sure(`"${d.name}" delete karni hai? Drive se bhi hat jayegi.`))return;
   try{closeM();await api('delete',{id:d.driveId});await db.collection('docs').doc(id).delete();sel.delete(id);toast('Delete ho gayi')}catch(e){toast(e.message)}
 }
 
@@ -568,7 +675,7 @@ function clearSel(){sel.clear();render()}
 function selAll(){document.querySelectorAll('.ck').forEach(c=>{sel.add(c.dataset.id);c.checked=true});selBar()}
 async function bulkDl(){const ds=selDocs();for(const d of ds)await dl(d.id,true);toast(ds.length+' files download ho gayi ✅')}
 async function bulkDel(){
-  const ds=selDocs();if(!ds.length||!confirm(`${ds.length} files delete karni hain? Drive se bhi hat jayengi.`))return;
+  const ds=selDocs();if(!ds.length||!await sure(`${ds.length} files delete karni hain? Drive se bhi hat jayengi.`))return;
   await removeFiles(ds);sel.clear();toast('Delete ho gayi ✅');render();
 }
 async function shareSel(){
@@ -586,45 +693,140 @@ async function shareSel(){
 }
 
 // ---- password ----
-async function chPw(){
-  const p=prompt('Apna naya password (kam se kam 6 akshar):');if(!p)return;
-  try{await auth.currentUser.updatePassword(p);toast('Password badal gaya ✅')}
-  catch(e){toast(e.code==='auth/requires-recent-login'?'Logout karke dobara login karo, phir badlo':e.message)}
+function eye(id){const i=$(id);i.type=i.type==='password'?'text':'password'}
+const pwBox=(id,ph)=>`<div class="pw"><input id="${id}" type="password" placeholder="${ph}" autocomplete="new-password"><button type="button" aria-label="Password dikhao" onclick="eye('${id}')">👁</button></div>`;
+const head=t=>`<div class="h"><b>${t}</b><button class="g" onclick="closeM()">✕</button></div>`;
+
+// login screen: email par reset link; purane username wale admin ko request
+function forgotPw(){
+  modal(head('🔑 Password bhool gaye?')+`<div class="form">
+  <p style="margin:0;color:var(--mu)">Apna email likho, password reset ka link wahin aayega. Purana username hai to wo likho, request admin ko jayegi.</p>
+  <input id="fu" aria-label="Email" placeholder="Email" autocapitalize="none" value="${esc($('lu').value.trim())}">
+  <div class="err" id="fe"></div>
+  <button onclick="sendReset()">Reset karo</button>
+  <button class="g" onclick="waAsk()">📲 WhatsApp par admin ko batao</button></div>`);
+}
+async function sendReset(){
+  const v=$('fu').value.trim().toLowerCase();
+  if(!v.includes('@'))return sendReq();
+  if(!okE(v)||v.endsWith('@ghar-docs.app')){$('fe').textContent=EERR;return}
+  try{await auth.sendPasswordResetEmail(v);closeM();toast('Agar is email ka account hai to link bhej diya gaya hai. Inbox aur Spam dekho.',7000)}
+  catch(e){$('fe').textContent=e.message}
+}
+async function sendReq(){
+  const u=$('fu').value.trim().toLowerCase();
+  if(!okU(u)){$('fe').textContent=UERR;return}
+  try{await db.collection('resetRequests').doc(u).set({username:u,at:Date.now()});closeM();toast('Request bhej di ✅ Admin se naya password le lo',6000)}
+  catch(e){$('fe').textContent='Request nahi gayi. WhatsApp wala button use karo.'}
+}
+function waAsk(){
+  const u=$('fu').value.trim();
+  window.open('https://wa.me/?text='+encodeURIComponent('Ghar Documents: mera password bhool gaya hai'+(u?' (login: '+u+')':'')+'. Naya password set kar do.'),'_blank');
 }
 
-// ---- admin panel ----
-function adminPanel(){
-  modal(`<div class="h"><b>⚙ Users manage karo</b><button class="g" onclick="closeM()">✕</button></div><div class="form">
-  <div id="ul"></div><hr style="border:0;border-top:1px solid var(--bd);width:100%">
-  <b>Naya user</b>
-  <input id="nn" placeholder="Naam (jaise: Mummy)"><input id="nu" placeholder="Username" autocapitalize="none"><input id="np" placeholder="Password (6+ akshar)">
+// apna password (purana password poochh kar, taaki dobara login na karna pade)
+function chPw(){
+  modal(head('🔑 Apna password badlo')+`<div class="form">${pwBox('op','Purana password')}${pwBox('np1','Naya password (6+ akshar)')}${pwBox('np2','Naya password dobara')}
+  <div class="err" id="pe"></div><button onclick="savePw()">Password badlo</button>
+  <button class="g" onclick="chEmail()">📧 Login email badlo</button></div>`);
+}
+async function savePw(){
+  const o=$('op').value,p=$('np1').value;
+  if(p.length<6){$('pe').textContent='Password 6+ akshar ka ho';return}
+  if(p!==$('np2').value){$('pe').textContent='Dono naye password alag hain';return}
+  try{
+    const u=auth.currentUser;
+    await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));
+    await u.updatePassword(p);closeM();toast('Password badal gaya ✅');
+  }catch(e){$('pe').textContent=/wrong|invalid|credential/i.test(e.code+e.message)?'Purana password galat hai':e.message}
+}
+
+function chEmail(){
+  modal(head('📧 Login email badlo')+`<div class="form"><p style="margin:0;color:var(--mu)">Abhi: ${esc(auth.currentUser.email)}</p>
+  <input id="ne1" type="email" aria-label="Naya email" placeholder="Naya email" autocapitalize="none">${pwBox('op','Apna password')}
+  <div class="err" id="pe"></div><button onclick="saveEmail()">Verify link bhejo</button></div>`);
+}
+async function saveEmail(){
+  const n=$('ne1').value.trim().toLowerCase();
+  if(!okE(n)){$('pe').textContent=EERR;return}
+  try{
+    const u=auth.currentUser;
+    await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,$('op').value));
+    await u.verifyBeforeUpdateEmail(n);
+    closeM();toast('Naye email par link bheja hai. Link dabane ke baad naye email se login karo.',9000);
+  }catch(e){$('pe').textContent=/wrong|invalid-credential|invalid-login/i.test(e.code+e.message)?'Password galat hai':e.message}
+}
+
+// ---- admin dashboard ----
+function goPage(p){page=p;sel.clear();render();window.scrollTo(0,0)}
+function watchReqs(){
+  if(reqSub)return;reqSub=true;
+  unsubs.push(db.collection('resetRequests').onSnapshot(
+    s=>{reqs=s.docs.map(d=>({id:d.id,...d.data()}));reqErr='';render()},
+    ()=>{reqErr='Password requests nahi padh paaye. Firestore rules me resetRequests wala hissa publish karo.';render()}));
+}
+const userBy=n=>users.find(u=>u.username===n);
+function dashboard(){
+  const on=users.filter(u=>u.active).length,adm=users.filter(u=>u.role==='admin').length;
+  const cards=[['👥',users.length,'Users'],['✅',on,'Chalu'],['🛡️',adm,'Admin'],['🔔',reqs.length,'Password requests'],['📄',docs.length,'Documents']]
+    .map(([i,n,l])=>`<div class="st"><span>${i}</span><div><b>${n}</b><small>${l}</small></div></div>`).join('');
+  const rq=reqs.length?`<div class="panel alert"><div class="ph"><h3>🔔 Password bhool gaye</h3></div>${reqs.map(r=>{const u=userBy(r.username);
+    return `<div class="ur"><div class="ui"><b>${esc(u?u.name:r.username)}</b><small>@${esc(r.username)} · ${new Date(r.at).toLocaleString('hi-IN')}${u?'':' · ye username nahi mila'}</small></div><div class="ub">${u?`<button onclick="resetPw('${u.id}')">Naya password do</button>`:''}<button class="g" onclick="dropReq('${esc(r.id)}')">Hatao</button></div></div>`}).join('')}</div>`:'';
+  const ul=users.map(u=>`<div class="ur"><div class="av">${esc((u.name||'?')[0].toUpperCase())}</div>
+    <div class="ui"><b>${esc(u.name)}</b><span class="tag">${u.role==='admin'?'Admin':'Member'}</span>${u.active?'':'<span class="tag off">Band</span>'}<small>${esc(uid2(u))}${u.id===me.id?' · aap':''}</small></div>
+    <div class="ub">${u.id===me.id?'<button class="g" onclick="chPw()">🔑 Password</button>':`<button class="g" onclick="resetPw('${u.id}')">🔑 Password</button><button class="g" onclick="setRole('${u.id}')">${u.role==='admin'?'Member banao':'Admin banao'}</button><button class="${u.active?'d':'g'}" onclick="toggleU('${u.id}',${!u.active})">${u.active?'Band karo':'Chalu karo'}</button>`}</div></div>`).join('');
+  const ml=members.map(m=>`<div class="ur"><div class="av">${esc(m.name[0].toUpperCase())}</div><div class="ui"><b>${esc(m.name)}</b><small>${folders.filter(f=>f.memberId===m.id).length} folders · ${docs.filter(d=>d.memberId===m.id).length} files</small></div>
+    <div class="ub"><button class="g" onclick="jump('${m.id}',null);goPage('home')">Kholo</button><button class="g" onclick="renMember('${m.id}')">🔤 Naam</button><button class="d" onclick="delMember('${m.id}')">🗑 Delete</button></div></div>`).join('');
+  $('dash').innerHTML=`<div class="stats">${cards}</div>${reqErr?`<div class="panel alert">⚠ ${reqErr}</div>`:''}${rq}
+    <div class="panel"><div class="ph"><h3>👥 Login users</h3><button onclick="userForm()">＋ Naya user</button></div>${ul}</div>
+    <div class="panel"><div class="ph"><h3>👨‍👩‍👧 Family members (documents)</h3><button onclick="addMember()">＋ Member</button></div>${ml||'<div class="empty">Abhi koi member nahi</div>'}</div>`;
+}
+function userForm(){
+  modal(head('＋ Naya user')+`<div class="form">
+  <input id="nn" placeholder="Naam (jaise: Mummy)"><input id="nu" type="email" placeholder="Email" autocapitalize="none">${pwBox('np','Password (6+ akshar)')}
   <select id="nr"><option value="member">Member (dekh/upload/download)</option><option value="admin">Admin</option></select>
-  <div class="err" id="ne"></div><button onclick="newUser()">＋ User banao</button></div>`);
-  userList();
+  <div class="err" id="ne"></div><button onclick="newUser()">User banao</button></div>`);
 }
-function userList(){
-  const el=$('ul');if(!el)return;
-  el.innerHTML=users.map(u=>`<div class="row"><span><b>${esc(u.name)}</b> <small style="color:var(--mu)">@${esc(u.username)} · ${u.role}${u.active?'':' · band'}</small></span>
-  <button class="g" onclick="resetPw('${u.id}','${esc(u.name).replace(/'/g,'')}')">🔑 Password</button>
-  ${u.id===me.id?'':`<button class="g" onclick="toggleU('${u.id}',${!u.active})">${u.active?'Band karo':'Chalu karo'}</button>`}</div>`).join('');
+async function toggleU(id,v){
+  if(!v&&!await sure('Is user ka access band karna hai?'))return;
+  try{await db.collection('users').doc(id).update({active:v})}catch(e){toast(e.message)}
 }
-async function toggleU(id,v){await db.collection('users').doc(id).update({active:v});setTimeout(userList,400)}
-async function resetPw(id,name){
-  const p=prompt(`"${name}" ka naya password (6+ akshar):`);if(!p)return;
-  if(p.length<6){toast('Password 6+ akshar ka hona chahiye');return}
-  try{toast('Password badal raha hai...',0);await api('resetPassword',{uid:id,password:p});toast('Password badal gaya ✅ User ko naya password bata do',5000)}
-  catch(e){toast(e.message,6000)}
+async function setRole(id){
+  const u=users.find(x=>x.id===id),r=u.role==='admin'?'member':'admin';
+  if(!await sure(`"${u.name}" ko ${r==='admin'?'Admin':'Member'} banana hai?`))return;
+  try{await db.collection('users').doc(id).update({role:r});toast('Role badal gaya ✅')}catch(e){toast(e.message)}
+}
+async function dropReq(id){try{await db.collection('resetRequests').doc(id).delete()}catch(e){toast(e.message)}}
+function resetPw(id){
+  const u=users.find(x=>x.id===id);
+  modal(head('🔑 '+esc(u.name)+' ka naya password')+`<div class="form">${pwBox('rp','Naya password (6+ akshar)')}
+  <button class="g" onclick="genPw()">🎲 Password bana do</button><div class="err" id="re"></div>
+  <button id="rb" onclick="saveReset('${id}')">Password set karo</button></div>`);
+}
+function genPw(){const c='abcdefghjkmnpqrstuvwxyz23456789';$('rp').value=[...crypto.getRandomValues(new Uint32Array(8))].map(n=>c[n%c.length]).join('');$('rp').type='text'}
+async function saveReset(id){
+  const u=users.find(x=>x.id===id),p=$('rp').value;
+  if(p.length<6){$('re').textContent='Password 6+ akshar ka hona chahiye';return}
+  $('rb').disabled=true;$('re').textContent='';
+  try{
+    await api('resetPassword',{uid:id,password:p});
+    if(reqs.some(r=>r.id===u.username))await dropReq(u.username);
+    const msg=`Ghar Documents\nLogin: ${u.email||u.username}\nNaya password: ${p}\nLogin karke ise badal lena.`;
+    modal(head('✅ Password badal gaya')+`<div class="form"><p style="margin:0">${esc(u.name)} ko naya password bhej do:</p><input readonly value="${esc(p)}">
+    <button id="wa">📲 WhatsApp par bhejo</button></div>`);
+    $('wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+  }catch(e){if($('re')){$('re').textContent=e.message;$('rb').disabled=false}}
 }
 async function newUser(){
   const n=$('nn').value.trim(),u=$('nu').value.trim().toLowerCase().replace(/\s+/g,''),p=$('np').value,r=$('nr').value;
-  if(!okU(u)){$('ne').textContent=UERR;return}
+  if(!okE(u)){$('ne').textContent=EERR;return}
   if(!n||p.length<6){$('ne').textContent='Sab bharo, password 6+ akshar ka ho';return}
   try{
-    const a2=firebase.auth(app2),c=await a2.createUserWithEmailAndPassword(em(u),p);
+    const a2=firebase.auth(app2),c=await a2.createUserWithEmailAndPassword(loginId(u),p);
     await a2.signOut();
-    await db.collection('users').doc(c.user.uid).set({name:n,username:u,role:r,active:true});
-    toast(`${n} ka login ban gaya ✅`);adminPanel();
-  }catch(e){$('ne').textContent=e.code==='auth/email-already-in-use'?'Ye username pehle se hai':e.message}
+    await db.collection('users').doc(c.user.uid).set({name:n,username:u,email:u,role:r,active:true});
+    closeM();toast(`${n} ka login ban gaya ✅`);
+  }catch(e){$('ne').textContent=e.code==='auth/email-already-in-use'?'Ye email pehle se hai':e.message}
 }
 
 // ---- PWA ----
