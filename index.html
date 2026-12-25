@@ -1206,5 +1206,77 @@ g.addEventListener('click',e=>{
 render();
 })();
 </script>
+<script>
+// Ghar Documents - member boxes. index.html me aakhri </body> se just pehle jodo.
+(function(){
+const st=document.createElement('style');st.textContent=`
+#grid.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:4px 12px}
+.mbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:160px;min-width:0;padding:16px 8px;border-radius:6px 18px 18px 18px;background:var(--pr2);color:var(--tx)}
+.mbox i{width:60px;height:60px;border-radius:50%;background:var(--pr);color:var(--on);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:26px}
+.mbox b{font-size:17px;max-width:100%;overflow-wrap:anywhere}
+.mbox small{color:var(--mu);font-weight:400}
+.mbox.add{background:none;border:2px dashed var(--bd);color:var(--pr)}
+.sec{padding:16px 16px 6px;font-weight:600;color:var(--mu)}
+.miss{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px}
+`;document.head.appendChild(st);
+
+let mo=null,inHist=false; // mo = khula hua member
+const base=render;
+render=function(){
+  if(!me)return base();
+  if(mo&&ld.m&&!members.some(m=>m.id===mo))mo=null;
+  if(mo){cm=mo;if(!inHist){history.pushState({mo:1},'');inHist=true}}
+  base();
+  const g=$('grid');g.classList.remove('mgrid');
+  if(page!=='home'||ld.m+ld.f+ld.d<3)return;
+  [...$('chips').children].slice(2).forEach(c=>c.remove()); // sirf Favorites aur Expiry
+  const searching=$('q').value.trim()||view;
+  $('sort').classList.toggle('hide',!searching&&!mo);
+  if(searching)return;
+
+  if(!mo){ // HOME: sabhi members ke box
+    $('ttl').textContent='Parivaar';$('acts').innerHTML='';g.classList.add('mgrid');
+    g.innerHTML=members.map(m=>{
+      const d=docs.filter(x=>x.memberId===m.id),ex=d.filter(x=>x.expiry&&dayDiff(x.expiry)<=30).length;
+      return `<button class="mbox" data-m="${m.id}"><i>${esc(m.name.charAt(0).toUpperCase())}</i><b>${esc(m.name)}</b><small>${d.length} documents</small>${ex?`<span class="bd amb">⏰ ${ex} expiry alert</span>`:''}</button>`;
+    }).join('')+'<button class="mbox add" data-add="1">＋<b>Member jodo</b></button>';
+    return;
+  }
+  if(cf)return; // folder ke andar purana view
+
+  const m=members.find(x=>x.id===mo);
+  $('ttl').innerHTML=`<button class="lk" id="bk">← Sabhi members</button><br>${esc(m.name)}`;
+  $('bk').onclick=()=>{mo=null;history.state&&history.state.mo?history.back():render()};
+  const miss=TPL.filter(t=>!folders.some(f=>f.memberId===mo&&f.name.toLowerCase()===t.folder.toLowerCase()&&docs.some(d=>d.folderId===f.id)));
+  const all=srt(docs.filter(d=>d.memberId===mo));
+  g.insertAdjacentHTML('beforeend',
+    (miss.length?`<div class="sec">Ye ID abhi add nahi hui</div><div class="miss">${miss.map(t=>`<button class="g" onclick="tplForm('${t.k}')">${t.ico} ${t.folder}</button>`).join('')}</div>`:'')
+    +(all.length?`<div class="sec">Sabhi documents (${all.length})</div>`+all.map(d=>docCard(d,true)).join(''):''));
+  g.querySelectorAll('.card .ck').forEach(c=>{
+    if(c.parentNode.querySelector('.more'))return;
+    const b=document.createElement('button');b.className='more';b.textContent='⋮';b.setAttribute('aria-label','Options');
+    c.parentNode.appendChild(b);
+  });
+};
+
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.mbox');if(!b)return;
+  if(b.dataset.add)return addMember();
+  mo=b.dataset.m;cf=null;render();window.scrollTo(0,0);
+});
+// reminder, search aur dashboard se bhi member khule
+const oj=jump;jump=(m,f)=>{mo=m;oj(m,f)};
+$('hm').onclick=()=>{mo=null;cf=null;view=null;$('q').value='';goPage('home')};
+const fab=$('fab'),of=fab.onclick;
+fab.onclick=()=>mo?of():addMember();
+// phone ka back button
+addEventListener('popstate',e=>{
+  if(e.state&&e.state.mo)return;
+  if(inHist){inHist=false;mo=null;cf=null;render()}
+});
+auth.onAuthStateChanged(()=>{mo=null});
+render();
+})();
+</script>
 </body>
 </html>
